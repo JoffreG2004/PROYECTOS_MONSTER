@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="bd_monster_gr02ModelStoreContainer" CdmEntityContainer="bd_monster_gr02Entities">
+    <EntitySetMapping Name="empleado">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.empleado">
+        <MappingFragment StoreEntitySet="empleado">
+          <ScalarProperty Name="CodigoEmpleado" ColumnName="CodigoEmpleado" />
+          <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
+          <ScalarProperty Name="PrimerNombre" ColumnName="PrimerNombre" />
+          <ScalarProperty Name="SegundoNombre" ColumnName="SegundoNombre" />
+          <ScalarProperty Name="FechaNacimiento" ColumnName="FechaNacimiento" />
+          <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+          <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="CedulaEmpleado" ColumnName="CedulaEmpleado" />
+          <ScalarProperty Name="Foto" ColumnName="Foto" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="estado">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.estado">
+        <MappingFragment StoreEntitySet="estado">
+          <ScalarProperty Name="CodigoEstado" ColumnName="CodigoEstado" />
+          <ScalarProperty Name="DescripcionEstado" ColumnName="DescripcionEstado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="opc_per">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.opc_per">
+        <MappingFragment StoreEntitySet="opc_per">
+          <ScalarProperty Name="CodigoOpcion" ColumnName="CodigoOpcion" />
+          <ScalarProperty Name="CodigoPerfil" ColumnName="CodigoPerfil" />
+          <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
+          <ScalarProperty Name="FechaRetiro" ColumnName="FechaRetiro" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="opcion">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.opcion">
+        <MappingFragment StoreEntitySet="opcion">
+          <ScalarProperty Name="CodigoOpcion" ColumnName="CodigoOpcion" />
+          <ScalarProperty Name="DescripcionOpcion" ColumnName="DescripcionOpcion" />
+          <ScalarProperty Name="CodigoSistema" ColumnName="CodigoSistema" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="perfil">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.perfil">
+        <MappingFragment StoreEntitySet="perfil">
+          <ScalarProperty Name="CodigoPerfil" ColumnName="CodigoPerfil" />
+          <ScalarProperty Name="DescripcionPerfil" ColumnName="DescripcionPerfil" />
+          <ScalarProperty Name="Observaciones" ColumnName="Observaciones" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sistema">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.sistema">
+        <MappingFragment StoreEntitySet="sistema">
+          <ScalarProperty Name="CodigoSistema" ColumnName="CodigoSistema" />
+          <ScalarProperty Name="DescripcionSistema" ColumnName="DescripcionSistema" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="usuario">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.usuario">
+        <MappingFragment StoreEntitySet="usuario">
+          <ScalarProperty Name="CodigoUsuario" ColumnName="CodigoUsuario" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+          <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+          <ScalarProperty Name="PieFirma" ColumnName="PieFirma" />
+          <ScalarProperty Name="CodigoEmpleado" ColumnName="CodigoEmpleado" />
+          <ScalarProperty Name="CodigoEstado" ColumnName="CodigoEstado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="usuper">
+      <EntityTypeMapping TypeName="bd_monster_gr02Model.usuper">
+        <MappingFragment StoreEntitySet="usuper">
+          <ScalarProperty Name="CodigoUsuario" ColumnName="CodigoUsuario" />
+          <ScalarProperty Name="CodigoPerfil" ColumnName="CodigoPerfil" />
+          <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
+          <ScalarProperty Name="FechaRetiro" ColumnName="FechaRetiro" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

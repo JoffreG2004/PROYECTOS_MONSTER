@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="bd_monster_gr02Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="empleado">
+    <Key>
+      <PropertyRef Name="CodigoEmpleado" />
+    </Key>
+    <Property Name="CodigoEmpleado" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="Apellidos" Type="varchar" MaxLength="80" />
+    <Property Name="PrimerNombre" Type="varchar" MaxLength="40" />
+    <Property Name="SegundoNombre" Type="varchar" MaxLength="40" />
+    <Property Name="FechaNacimiento" Type="date" />
+    <Property Name="Direccion" Type="varchar" MaxLength="200" />
+    <Property Name="Telefono" Type="varchar" MaxLength="15" />
+    <Property Name="Email" Type="varchar" MaxLength="100" />
+    <Property Name="CedulaEmpleado" Type="varchar" MaxLength="10" />
+    <Property Name="Foto" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="estado">
+    <Key>
+      <PropertyRef Name="CodigoEstado" />
+    </Key>
+    <Property Name="CodigoEstado" Type="varchar" MaxLength="1" Nullable="false" />
+    <Property Name="DescripcionEstado" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="opc_per">
+    <Key>
+      <PropertyRef Name="CodigoOpcion" />
+      <PropertyRef Name="CodigoPerfil" />
+    </Key>
+    <Property Name="CodigoOpcion" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="CodigoPerfil" Type="varchar" MaxLength="8" Nullable="false" />
+    <Property Name="FechaAsignacion" Type="date" />
+    <Property Name="FechaRetiro" Type="date" />
+  </EntityType>
+  <EntityType Name="opcion">
+    <Key>
+      <PropertyRef Name="CodigoOpcion" />
+    </Key>
+    <Property Name="CodigoOpcion" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="DescripcionOpcion" Type="varchar" MaxLength="100" />
+    <Property Name="CodigoSistema" Type="varchar" MaxLength="1" />
+  </EntityType>
+  <EntityType Name="perfil">
+    <Key>
+      <PropertyRef Name="CodigoPerfil" />
+    </Key>
+    <Property Name="CodigoPerfil" Type="varchar" MaxLength="8" Nullable="false" />
+    <Property Name="DescripcionPerfil" Type="varchar" MaxLength="100" />
+    <Property Name="Observaciones" Type="varchar(max)" />
+  </EntityType>
+  <EntityType Name="sistema">
+    <Key>
+      <PropertyRef Name="CodigoSistema" />
+    </Key>
+    <Property Name="CodigoSistema" Type="varchar" MaxLength="1" Nullable="false" />
+    <Property Name="DescripcionSistema" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="usuario">
+    <Key>
+      <PropertyRef Name="CodigoUsuario" />
+    </Key>
+    <Property Name="CodigoUsuario" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="Password" Type="varchar" MaxLength="255" />
+    <Property Name="FechaCreacion" Type="date" />
+    <Property Name="FechaModificacion" Type="date" />
+    <Property Name="PieFirma" Type="varchar" MaxLength="100" />
+    <Property Name="CodigoEmpleado" Type="varchar" MaxLength="3" />
+    <Property Name="CodigoEstado" Type="varchar" MaxLength="1" />
+  </EntityType>
+  <EntityType Name="usuper">
+    <Key>
+      <PropertyRef Name="CodigoUsuario" />
+      <PropertyRef Name="CodigoPerfil" />
+    </Key>
+    <Property Name="CodigoUsuario" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="CodigoPerfil" Type="varchar" MaxLength="8" Nullable="false" />
+    <Property Name="FechaAsignacion" Type="date" />
+    <Property Name="FechaRetiro" Type="date" />
+  </EntityType>
+  <Association Name="fk_opcion_sistema">
+    <End Role="sistema" Type="Self.sistema" Multiplicity="0..1" />
+    <End Role="opcion" Type="Self.opcion" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="sistema">
+        <PropertyRef Name="CodigoSistema" />
+      </Principal>
+      <Dependent Role="opcion">
+        <PropertyRef Name="CodigoSistema" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="fk_opcper_opcion">
+    <End Role="opcion" Type="Self.opcion" Multiplicity="1" />
+    <End Role="opc_per" Type="Self.opc_per" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="opcion">
+        <PropertyRef Name="CodigoOpcion" />
+      </Principal>
+      <Dependent Role="opc_per">
+        <PropertyRef Name="CodigoOpcion" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="fk_opcper_perfil">
+    <End Role="perfil" Type="Self.perfil" Multiplicity="1" />
+    <End Role="opc_per" Type="Self.opc_per" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="perfil">
+        <PropertyRef Name="CodigoPerfil" />
+      </Principal>
+      <Dependent Role="opc_per">
+        <PropertyRef Name="CodigoPerfil" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="fk_usuario_empleado">
+    <End Role="empleado" Type="Self.empleado" Multiplicity="0..1" />
+    <End Role="usuario" Type="Self.usuario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="empleado">
+        <PropertyRef Name="CodigoEmpleado" />
+      </Principal>
+      <Dependent Role="usuario">
+        <PropertyRef Name="CodigoEmpleado" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="fk_usuario_estado">
+    <End Role="estado" Type="Self.estado" Multiplicity="0..1" />
+    <End Role="usuario" Type="Self.usuario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="estado">
+        <PropertyRef Name="CodigoEstado" />
+      </Principal>
+      <Dependent Role="usuario">
+        <PropertyRef Name="CodigoEstado" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="fk_usuper_perfil">
+    <End Role="perfil" Type="Self.perfil" Multiplicity="1" />
+    <End Role="usuper" Type="Self.usuper" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="perfil">
+        <PropertyRef Name="CodigoPerfil" />
+      </Principal>
+      <Dependent Role="usuper">
+        <PropertyRef Name="CodigoPerfil" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="fk_usuper_usuario">
+    <End Role="usuario" Type="Self.usuario" Multiplicity="1" />
+    <End Role="usuper" Type="Self.usuper" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="usuario">
+        <PropertyRef Name="CodigoUsuario" />
+      </Principal>
+      <Dependent Role="usuper">
+        <PropertyRef Name="CodigoUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="bd_monster_gr02ModelStoreContainer">
+    <EntitySet Name="empleado" EntityType="Self.empleado" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="estado" EntityType="Self.estado" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="opc_per" EntityType="Self.opc_per" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="opcion" EntityType="Self.opcion" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="perfil" EntityType="Self.perfil" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sistema" EntityType="Self.sistema" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="usuario" EntityType="Self.usuario" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="usuper" EntityType="Self.usuper" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="fk_opcion_sistema" Association="Self.fk_opcion_sistema">
+      <End Role="sistema" EntitySet="sistema" />
+      <End Role="opcion" EntitySet="opcion" />
+    </AssociationSet>
+    <AssociationSet Name="fk_opcper_opcion" Association="Self.fk_opcper_opcion">
+      <End Role="opcion" EntitySet="opcion" />
+      <End Role="opc_per" EntitySet="opc_per" />
+    </AssociationSet>
+    <AssociationSet Name="fk_opcper_perfil" Association="Self.fk_opcper_perfil">
+      <End Role="perfil" EntitySet="perfil" />
+      <End Role="opc_per" EntitySet="opc_per" />
+    </AssociationSet>
+    <AssociationSet Name="fk_usuario_empleado" Association="Self.fk_usuario_empleado">
+      <End Role="empleado" EntitySet="empleado" />
+      <End Role="usuario" EntitySet="usuario" />
+    </AssociationSet>
+    <AssociationSet Name="fk_usuario_estado" Association="Self.fk_usuario_estado">
+      <End Role="estado" EntitySet="estado" />
+      <End Role="usuario" EntitySet="usuario" />
+    </AssociationSet>
+    <AssociationSet Name="fk_usuper_perfil" Association="Self.fk_usuper_perfil">
+      <End Role="perfil" EntitySet="perfil" />
+      <End Role="usuper" EntitySet="usuper" />
+    </AssociationSet>
+    <AssociationSet Name="fk_usuper_usuario" Association="Self.fk_usuper_usuario">
+      <End Role="usuario" EntitySet="usuario" />
+      <End Role="usuper" EntitySet="usuper" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,201 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|c:\\users\\joffr\\documents\\proyectos_monster\\taller_crud_dotnet_gr02\\taller_orm_dotnet_gr02\\database\\actualizar_cargos_dotnet.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\database\\actualizar_cargos_dotnet.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\jsconfig.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\jsconfig.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\exportadores\\pdfexportador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\exportadores\\pdfexportador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\exportadores\\excelexportador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\exportadores\\excelexportador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\scripts\\bootstrap.esm.min.js.map||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\scripts\\bootstrap.esm.min.js.map||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\services\\reporteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\services\\reporteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\controllers\\empleadoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\controllers\\empleadoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\repositories\\empleadorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\repositories\\empleadorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\models\\empleado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\models\\empleado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\taller_orm_dotnet_gr02\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|c:\\users\\joffr\\documents\\proyectos_monster\\taller_crud_dotnet_gr02\\taller_orm_dotnet_gr02\\database\\actualizar_cargos_dotnet.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{61CF1393-7B76-4F9F-BDC2-E77E0551DA4F}|TALLER_ORM_DOTNET_GR02\\CRUD_DOTNET_GR02.csproj|solutionrelative:taller_orm_dotnet_gr02\\database\\actualizar_cargos_dotnet.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "actualizar_cargos_dotnet.sql ",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Database\\actualizar_cargos_dotnet.sql",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Database\\actualizar_cargos_dotnet.sql",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Database\\actualizar_cargos_dotnet.sql",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Database\\actualizar_cargos_dotnet.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-06-15T13:11:36.404Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Web.config",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Web.config",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Web.config",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-06-12T12:11:37.146Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "jsconfig.json",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\jsconfig.json",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\jsconfig.json",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\jsconfig.json",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\jsconfig.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-12T12:11:33.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PdfExportador.cs",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Exportadores\\PdfExportador.cs",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Exportadores\\PdfExportador.cs",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Exportadores\\PdfExportador.cs",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Exportadores\\PdfExportador.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T12:06:42.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ExcelExportador.cs",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Exportadores\\ExcelExportador.cs",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Exportadores\\ExcelExportador.cs",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Exportadores\\ExcelExportador.cs",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Exportadores\\ExcelExportador.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T12:05:54.871Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "bootstrap.esm.min.js.map",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Scripts\\bootstrap.esm.min.js.map",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Scripts\\bootstrap.esm.min.js.map",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Scripts\\bootstrap.esm.min.js.map",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Scripts\\bootstrap.esm.min.js.map",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-06-12T12:05:40.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ReporteService.cs",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Services\\ReporteService.cs",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Services\\ReporteService.cs",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Services\\ReporteService.cs",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Services\\ReporteService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T05:24:39.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EmpleadosController.cs",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Controllers\\EmpleadosController.cs",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Controllers\\EmpleadosController.cs",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Controllers\\EmpleadosController.cs",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Controllers\\EmpleadosController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T02:44:45.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EmpleadoRepository.cs",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Repositories\\EmpleadoRepository.cs",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Repositories\\EmpleadoRepository.cs",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Repositories\\EmpleadoRepository.cs",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Repositories\\EmpleadoRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T02:42:32.775Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Empleado.cs",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Models\\Empleado.cs",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Models\\Empleado.cs",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Models\\Empleado.cs",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Models\\Empleado.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T02:40:34.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "TALLER_ORM_DOTNET_GR02\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\joffr\\Documents\\PROYECTOS_MONSTER\\TALLER_CRUD_DOTNET_GR02\\TALLER_ORM_DOTNET_GR02\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "TALLER_ORM_DOTNET_GR02\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAJwCAAAAAAAAAAAewPoCAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-10T04:05:22.84Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

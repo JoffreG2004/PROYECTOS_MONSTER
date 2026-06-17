@@ -1,0 +1,939 @@
+@{
+    Layout = null;
+    var puedeGestionarDepartamentos = ViewBag.PuedeGestionarDepartamentos is bool && (bool)ViewBag.PuedeGestionarDepartamentos;
+    var codigoUsuario = ViewBag.CodigoUsuario as string ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Enterprise | Talento Humano</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/lib/bootstrap/css/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap-icons/bootstrap-icons.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/sweetalert2/sweetalert2.min.css")">
+    <style>
+        :root { --ink:#202526; --primary:#073a40; --secondary:#06323b; --gold:#a69076; --stone:#a69f97; --paper:#f4f3f0; --card:#ffffff; --line:#dedbd5; --danger:#bb4a57; }
+        * { box-sizing:border-box; }
+        body { background:linear-gradient(120deg,rgba(244,243,240,.96),rgba(237,235,230,.98)),repeating-linear-gradient(90deg,rgba(7,58,64,.035) 0 1px,transparent 1px 96px); color:var(--ink); font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif; min-height:100vh; }
+
+        /* TOPBAR */
+        .topbar { background:linear-gradient(135deg,rgba(7,58,64,.98),rgba(9,78,86,.96)),linear-gradient(90deg,rgba(166,144,118,.24),transparent); border-bottom:1px solid rgba(166,144,118,.42); box-shadow:0 18px 38px rgba(7,58,64,.18); color:#fff; padding:18px 0; position:relative; z-index:5; }
+        .topbar-inner { align-items:center; display:grid; gap:18px; grid-template-columns:minmax(260px,1fr) auto; }
+        .brand-lockup { align-items:center; display:flex; gap:16px; min-width:0; }
+        .brand-symbol { align-items:center; background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.08)); border:1px solid rgba(242,242,242,.26); border-radius:8px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.14); display:inline-flex; height:58px; justify-content:center; width:58px; }
+        .brand-logo { height:40px; object-fit:contain; width:40px; }
+        .brand-name { font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:25px; font-weight:850; letter-spacing:.02em; line-height:1; }
+        .brand-subtitle { color:rgba(242,242,242,.84); font-size:13px; margin-top:6px; }
+        .brand-product-line { align-items:center; color:rgba(255,255,255,.78); display:flex; flex-wrap:wrap; font-size:12px; gap:8px; margin-top:8px; }
+        .brand-dot { background:rgba(166,144,118,.92); border-radius:999px; display:inline-block; height:6px; width:6px; }
+        .topbar-actions { align-items:center; display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; }
+        .session-pill,.role-pill { align-items:center; border-radius:999px; display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:12px; font-weight:800; gap:7px; min-height:38px; padding:8px 12px; white-space:nowrap; }
+        .session-pill { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.20); color:#fff; }
+        .role-pill { background:rgba(166,144,118,.18); border:1px solid rgba(166,144,118,.34); color:rgba(255,255,255,.92); }
+        .btn-exit { background:rgba(255,255,255,.10); border:1px solid rgba(242,242,242,.28); border-radius:8px; color:#fff; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; min-height:38px; padding:8px 12px; }
+        .btn-exit:hover { background:rgba(242,242,242,.10); color:#fff; }
+        .btn-reports { background:rgba(166,144,118,.18); border:1px solid rgba(166,144,118,.4); border-radius:8px; color:#fff; display:inline-flex; align-items:center; gap:6px; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; min-height:38px; padding:8px 14px; text-decoration:none; }
+        .btn-reports:hover { background:rgba(166,144,118,.30); color:#fff; }
+
+        /* MODULE TABS */
+        .module-tabs { background:rgba(255,255,255,.78); border:1px solid rgba(222,219,213,.96); border-radius:8px; box-shadow:0 16px 34px rgba(32,37,38,.10); display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:26px; padding:8px; }
+        .module-tab { align-items:center; background:transparent; border:1px solid transparent; border-radius:8px; color:var(--primary); cursor:pointer; display:grid; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:850; gap:8px; grid-template-columns:42px minmax(0,1fr); min-height:64px; padding:10px 12px; text-align:left; transition:background .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s; width:100%; }
+        .module-tab i { align-items:center; background:#e7f0ee; border-radius:8px; display:inline-flex; font-size:18px; height:42px; justify-content:center; width:42px; }
+        .module-title { display:block; font-size:15px; line-height:1.1; }
+        .module-subtitle { color:#77746e; display:block; font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif; font-size:12px; font-weight:600; margin-top:4px; }
+        .module-tab:hover { border-color:rgba(7,58,64,.32); color:var(--primary); transform:translateY(-1px); }
+        .module-tab.active { background:var(--primary); border-color:var(--primary); box-shadow:0 14px 30px rgba(7,58,64,.20); color:#fff; }
+        .module-tab.active i { background:rgba(255,255,255,.14); color:#fff; }
+        .module-tab.active .module-subtitle { color:rgba(255,255,255,.76); }
+
+        /* PAGE */
+        .page-shell { padding:30px 0 54px; }
+        .page-head { align-items:flex-end; display:flex; justify-content:space-between; margin-bottom:24px; }
+        .page-kicker { color:var(--gold); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:12px; font-weight:850; letter-spacing:.16em; margin-bottom:8px; text-transform:uppercase; }
+        .page-title { color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:34px; font-weight:850; margin-bottom:6px; }
+        .page-copy { color:#74736f; margin:0; }
+        .tab-pane { display:none; }
+        .tab-pane.active { display:block; }
+
+        /* PANEL */
+        .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; box-shadow:0 18px 40px rgba(32,37,38,.10); overflow:hidden; }
+        .panel-header { align-items:center; border-bottom:1px solid var(--line); display:flex; gap:18px; justify-content:space-between; padding:20px 22px; }
+        .panel-title { color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:20px; font-weight:850; margin:0; }
+        .panel-copy { color:#7d7a75; font-size:14px; margin:4px 0 0; }
+
+        /* BUTTONS */
+        .btn-main { background:var(--primary); border:1px solid var(--primary); border-radius:8px; color:#fff; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; }
+        .btn-main:hover { background:var(--secondary); border-color:var(--secondary); color:#fff; }
+        .btn-edit { background:#1a8a96; border:1px solid #1a8a96; border-radius:8px; color:#fff; }
+        .btn-edit:hover { background:var(--primary); border-color:var(--primary); color:#fff; }
+        .btn-soft { background:#ebe8e2; border:1px solid #dedbd5; border-radius:8px; color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; }
+        .btn-soft:hover { background:#e2ded6; color:var(--primary); }
+        .btn-danger-soft { background:var(--danger); border:1px solid var(--danger); border-radius:8px; color:#fff; }
+        .btn-danger-soft:hover { background:#a53d49; border-color:#a53d49; color:#fff; }
+        .icon-btn { align-items:center; border-radius:8px; display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; height:36px; justify-content:center; margin-left:4px; width:36px; }
+
+        /* FORMS */
+        .form-label { color:var(--primary); font-size:13px; font-weight:850; }
+        .form-control, .form-select { background:#fff; border:1px solid var(--line); border-radius:8px; color:var(--ink); height:48px; }
+        .form-control:focus, .form-select:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(7,58,64,.10); }
+        .input-group { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+        .input-group-text { background:#fff; border:0; color:var(--primary); justify-content:center; min-width:48px; }
+        .input-group .form-control { border:0; height:48px; }
+        .search-box { max-width:360px; width:100%; }
+
+        /* TABLE */
+        .table { margin:0; }
+        .table thead th { background:#f2f0eb; border-bottom:1px solid var(--line); color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; vertical-align:middle; }
+        .table td { border-top:1px solid #ebe8e2; color:#4e514f; vertical-align:middle; }
+        .code-pill { align-items:center; background:#e7f0ee; border:1px solid #c9dbd7; border-radius:999px; color:var(--primary); display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; justify-content:center; min-width:46px; padding:6px 10px; }
+        .badge-soft { align-items:center; background:#ece9e3; border:1px solid #d9d4ca; border-radius:999px; color:var(--primary); display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:800; padding:7px 12px; }
+        .empty-row { color:#817e78; padding:26px; text-align:center; }
+        .employee-photo { align-items:center; background:#e7f0ee; border:1px solid #c9dbd7; border-radius:50%; color:var(--primary); display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:13px; font-weight:850; height:42px; justify-content:center; overflow:hidden; width:42px; }
+        .employee-photo img { height:100%; object-fit:cover; width:100%; }
+        .employee-select-row { cursor:pointer; }
+        .employee-select-row:hover td { background:#f5f3ef !important; }
+
+        /* EMPLOYEE CRUD PANEL */
+        .employee-crud-panel { padding:24px; }
+        .employee-crud-title { border-bottom:1px solid var(--line); color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:24px; font-weight:850; margin:0 0 22px; padding-bottom:14px; text-align:center; }
+        .employee-crud-grid { align-items:start; display:grid; gap:22px; grid-template-columns:minmax(0,1fr) 170px; }
+        .employee-form-main { display:grid; gap:14px; }
+        .employee-form-row { align-items:center; display:grid; gap:14px; grid-template-columns:130px minmax(0,1fr); margin-bottom:14px; }
+        .employee-section-grid { margin-top:18px; }
+        .employee-form-tabs { background:#f3f1ec; border:1px solid rgba(222,219,213,.90); border-radius:8px; display:grid; gap:6px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:14px; padding:6px; }
+        .employee-form-tab { align-items:center; background:#fff; border:1px solid transparent; border-radius:8px; color:var(--primary); cursor:pointer; display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:13px; font-weight:850; gap:10px; justify-content:center; min-height:46px; padding:10px 12px; transition:background .15s,box-shadow .15s,color .15s; }
+        .employee-form-tab.active { background:var(--primary); border-color:var(--primary); box-shadow:0 8px 20px rgba(7,58,64,.22); color:#fff; }
+        .employee-form-pane { display:none; }
+        .employee-form-pane.active { display:block; }
+        .employee-fieldset { background:#fbfaf7; border:1px solid rgba(222,219,213,.96); border-radius:8px; overflow:hidden; }
+        .employee-fieldset-title { align-items:center; background:#fff; border-bottom:1px solid rgba(222,219,213,.86); color:var(--primary); display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:14px; font-weight:850; gap:8px; margin:0; padding:12px 16px; width:100%; }
+        .employee-mini-table { display:grid; padding:16px; }
+        .employee-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:16px; }
+        .photo-box { align-items:center; background:#f7f6f3; border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; gap:12px; padding:18px 14px; }
+        .photo-preview { align-items:center; background:linear-gradient(135deg,#e7f0ee,#edf5f3); border:3px solid rgba(7,58,64,.18); border-radius:50%; box-shadow:0 6px 20px rgba(7,58,64,.13); color:var(--primary); display:flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:26px; font-weight:850; height:130px; justify-content:center; overflow:hidden; width:130px; }
+        .photo-preview i { color:rgba(7,58,64,.38); font-size:42px; }
+        .photo-preview img { height:100%; object-fit:cover; width:100%; }
+
+        /* EMPLOYEE RESULTS PANEL */
+        .employee-tabs-panel { background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,249,246,.98)); border-color:rgba(7,58,64,.14); box-shadow:0 22px 54px rgba(32,37,38,.14); min-height:340px; }
+        .employee-detail-head { padding:24px; }
+        .employee-search-panel { background:linear-gradient(180deg,#fff,#f7f6f3); border:1px solid rgba(222,219,213,.92); border-radius:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.85); margin-bottom:18px; padding:18px; }
+        .filter-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+        .filter-tab { background:#fff; border:1px solid var(--line); border-radius:8px; color:var(--primary); cursor:pointer; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:12px; font-weight:850; min-height:38px; padding:8px 12px; transition:background .15s,border-color .15s,transform .15s; }
+        .filter-tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+        .filter-tab:hover { border-color:rgba(7,58,64,.32); transform:translateY(-1px); }
+        .search-actions { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) auto auto; }
+        .employee-results-wrap { margin-top:16px; }
+        .employee-tabs-panel .table { border-collapse:separate; border-spacing:0 8px; }
+        .employee-tabs-panel .table thead th { background:transparent; border:0; padding-bottom:6px; }
+        .employee-tabs-panel .table tbody tr { background:#fff; box-shadow:0 0 0 1px var(--line); transition:box-shadow .15s,transform .15s; }
+        .employee-tabs-panel .table tbody tr:hover { box-shadow:0 10px 22px rgba(32,37,38,.10),0 0 0 1px rgba(7,58,64,.20); transform:translateY(-1px); }
+        .employee-tabs-panel .table tbody td { border-top:0; padding:12px 14px; }
+        .employee-tabs-panel .table thead th:last-child,
+        .employee-tabs-panel .table tbody td:last-child { text-align:right !important; padding-right:18px; white-space:nowrap; }
+        .employee-tabs-panel .table tbody tr td:first-child { border-bottom-left-radius:8px; border-top-left-radius:8px; }
+        .employee-tabs-panel .table tbody tr td:last-child { border-bottom-right-radius:8px; border-top-right-radius:8px; }
+
+        /* DEPARTMENT CARDS */
+        .department-results { display:grid; gap:12px; padding:16px; }
+        .department-card { align-items:center; background:#fff; border:1px solid var(--line); border-radius:8px; display:grid; gap:16px; grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr) auto; padding:14px; }
+        .department-card:hover { border-color:rgba(7,58,64,.32); box-shadow:0 10px 22px rgba(32,37,38,.08); }
+        .department-title { color:var(--primary); display:block; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-weight:850; line-height:1.2; }
+        .department-meta { color:#77746e; display:block; font-size:13px; margin-top:4px; }
+        .responsable-cell { align-items:center; display:grid; gap:10px; grid-template-columns:36px minmax(0,1fr); min-width:230px; }
+        .responsable-avatar { align-items:center; background:var(--primary); border:1px solid rgba(7,58,64,.18); border-radius:8px; color:#fff; display:inline-flex; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:13px; font-weight:850; height:36px; justify-content:center; width:36px; }
+        .responsable-name { color:var(--ink); display:block; font-weight:650; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .responsable-code { color:#7d7a75; display:block; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:12px; font-weight:800; letter-spacing:.04em; margin-top:3px; }
+        .result-actions { display:flex; justify-content:flex-end; white-space:nowrap; }
+
+        /* CARGO */
+        .cargo-workspace { padding:26px; }
+        .cargo-workspace h3 { color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:20px; font-weight:850; margin:0 0 20px; }
+        .cargo-toolbar { align-items:center; border-bottom:1px solid var(--line); display:flex; gap:10px; justify-content:space-between; margin:-6px -6px 22px; padding:0 6px 18px; }
+        .cargo-toolbar-actions { display:flex; flex-wrap:wrap; gap:10px; }
+        .cargo-controls { display:grid; gap:14px; grid-template-columns:minmax(180px,.75fr) minmax(220px,1fr); margin-bottom:22px; }
+        .cargo-list { background:#f7f6f3; border:1px solid var(--line); border-radius:8px; max-height:360px; min-height:144px; overflow:auto; padding:14px; }
+        .cargo-note { background:#f7f4ef; border-left:3px solid var(--gold); color:#5f5d58; font-size:13px; line-height:1.55; margin-top:18px; padding:12px 14px; }
+        .cargo-modal-row { align-items:center; background:#fff; border:1px solid transparent; border-radius:8px; color:#3f4342; cursor:pointer; display:grid; gap:12px; grid-template-columns:36px minmax(0,1fr) auto; margin-bottom:8px; padding:10px 12px; text-align:left; width:100%; }
+        .cargo-modal-row:hover,.cargo-modal-row.active { border-color:rgba(7,58,64,.32); box-shadow:0 8px 18px rgba(32,37,38,.08); }
+        .cargo-modal-row.active { background:#edf5f3; }
+        .cargo-modal-row i { align-items:center; background:#e7f0ee; border-radius:8px; color:var(--primary); display:inline-flex; font-size:18px; height:36px; justify-content:center; width:36px; }
+        .cargo-modal-row strong { color:var(--primary); display:block; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:15px; font-weight:850; }
+        .cargo-modal-row span { color:#77746e; display:block; font-size:12px; margin-top:2px; }
+        .cargo-modal-chip { background:#ece9e3; border:1px solid #d9d4ca; border-radius:999px; color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:12px; font-weight:850; padding:5px 9px; }
+        .cargo-swal .swal2-html-container { margin:0; padding:0; }
+        .cargo-swal .swal2-actions { border-top:1px solid var(--line); justify-content:flex-end; margin:0; padding:16px 22px; }
+        .cargo-modal-head { align-items:center; border-bottom:1px solid var(--line); display:flex; gap:14px; padding:20px 22px; }
+        .cargo-modal-logo { align-items:center; background:var(--primary); border-radius:8px; display:inline-flex; height:46px; justify-content:center; padding:8px; width:46px; }
+        .cargo-modal-logo img { height:100%; object-fit:contain; width:100%; }
+        .cargo-modal-title { color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:24px; font-weight:850; line-height:1.1; margin:0; }
+        .cargo-modal-subtitle { color:#77746e; display:block; font-size:13px; margin-top:5px; }
+        .cargo-modal-body { padding:20px 22px 22px; }
+        .cargo-modal-grid { display:grid; gap:14px; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); text-align:left; }
+        .cargo-modal-list { background:#f7f6f3; border:1px solid var(--line); border-radius:8px; display:grid; gap:8px; max-height:230px; overflow-y:auto; padding:10px; }
+        .cargo-modal-full { grid-column:1 / -1; }
+
+        /* HOME PANEL (no RRHH) */
+        .home-grid { display:grid; gap:18px; grid-template-columns:1.25fr .75fr; }
+        .welcome-panel { background:linear-gradient(135deg,rgba(7,58,64,.96),rgba(11,85,91,.92)),linear-gradient(90deg,rgba(166,144,118,.22),transparent); color:#fff; padding:34px; }
+        .welcome-panel h2 { color:#fff; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; font-size:34px; font-weight:850; margin-bottom:12px; }
+        .welcome-panel p { color:rgba(255,255,255,.78); margin-bottom:24px; }
+        .home-actions { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .action-tile { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.18); border-radius:8px; padding:18px; }
+        .action-tile i { color:#d8c6ae; font-size:24px; }
+        .action-tile strong { color:#fff; display:block; font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; margin-top:10px; }
+        .action-tile span { color:rgba(255,255,255,.72); display:block; font-size:13px; margin-top:5px; }
+        .status-panel { background:linear-gradient(180deg,#fff,#fbfaf7); padding:24px; }
+        .status-item { background:#f7f6f3; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; padding:14px; }
+        .status-item:last-child { margin-bottom:0; }
+        .status-item span { color:#79766f; display:block; font-size:13px; }
+        .status-item strong { color:var(--primary); font-family:"Bahnschrift","Segoe UI",Arial,sans-serif; }
+
+        @@media(max-width:900px) {
+            .topbar-inner,.module-tabs { grid-template-columns:1fr; }
+            .topbar-actions { justify-content:flex-start; }
+            .employee-crud-grid,.search-actions { grid-template-columns:1fr; }
+            .department-card,.cargo-controls { grid-template-columns:1fr; }
+            .home-grid,.home-actions { grid-template-columns:1fr; }
+            .result-actions { justify-content:flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <div class="brand-lockup">
+            <span class="brand-symbol">
+                <img class="brand-logo" src="@Url.Content("~/Content/img/monster-logo.png")" alt="Monster">
+            </span>
+            <div>
+                <div class="brand-name">Monster Enterprise</div>
+                <div class="brand-subtitle">Talento humano, cargos y estructura organizacional</div>
+                <div class="brand-product-line">
+                    <span>Gestión integral</span>
+                    <span class="brand-dot"></span>
+                    <span>Panel empresarial</span>
+                </div>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            @if (puedeGestionarDepartamentos) {
+                <span class="role-pill"><i class="bi bi-shield-check"></i> RRHH</span>
+            }
+            <span class="session-pill"><i class="bi bi-person-circle"></i> @(string.IsNullOrWhiteSpace(codigoUsuario) ? "Usuario" : codigoUsuario)</span>
+            <a class="btn-reports" href="@Url.Action("Index", "Reportes")"><i class="bi bi-bar-chart-fill"></i> Reportes</a>
+            <a class="btn btn-exit btn-sm" href="@Url.Action("Logout", "Login")"><i class="bi bi-box-arrow-right me-1"></i> Salir</a>
+        </div>
+    </div>
+</header>
+
+<main class="container page-shell">
+@if (puedeGestionarDepartamentos) {
+
+    <nav class="module-tabs" aria-label="Módulos RR. HH.">
+        <button class="module-tab active" type="button" data-tab-target="empleadosTab">
+            <i class="bi bi-people"></i>
+            <span><strong class="module-title">Empleados</strong><span class="module-subtitle">Consulta, ficha y asignación</span></span>
+        </button>
+        <button class="module-tab" type="button" data-tab-target="departamentosTab">
+            <i class="bi bi-diagram-3"></i>
+            <span><strong class="module-title">Departamentos</strong><span class="module-subtitle">Áreas, responsables y control</span></span>
+        </button>
+        <button class="module-tab" type="button" data-tab-target="cargosTab">
+            <i class="bi bi-person-badge"></i>
+            <span><strong class="module-title">Cargos</strong><span class="module-subtitle">Roles por departamento</span></span>
+        </button>
+    </nav>
+
+    <!-- TAB: EMPLEADOS -->
+    <section class="tab-pane active" id="empleadosTab">
+        <section class="page-head">
+            <div>
+                <div class="page-kicker">Talento humano</div>
+                <h1 class="page-title">Mantenimiento de Empleados</h1>
+                <p class="page-copy">Registro, consulta, edición y eliminación de empleados.</p>
+            </div>
+        </section>
+
+        <section class="panel mb-4">
+            <div class="employee-crud-panel">
+                <h2 class="employee-crud-title" id="empleadoFormTitulo">CRUD Empleado</h2>
+                <form id="empleadoForm" autocomplete="off" novalidate>
+                    <div class="employee-crud-grid">
+                        <div class="employee-form-main">
+                            <div class="employee-form-row">
+                                <label class="form-label" for="empleadoCodigo">Código:</label>
+                                <input class="form-control" id="empleadoCodigo" maxlength="3" value="xxx" readonly required>
+                            </div>
+                            <div class="employee-form-row">
+                                <label class="form-label" for="empleadoApellidos">Apellidos:</label>
+                                <input class="form-control" id="empleadoApellidos" maxlength="80" placeholder="Gomez Ortiz" required>
+                            </div>
+                            <div class="employee-form-row">
+                                <label class="form-label">Nombres:</label>
+                                <div class="row g-2">
+                                    <div class="col-6"><input class="form-control" id="empleadoPrimerNombre" maxlength="40" placeholder="Primer nombre" required></div>
+                                    <div class="col-6"><input class="form-control" id="empleadoSegundoNombre" maxlength="40" placeholder="Segundo nombre"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="photo-box">
+                            <div class="photo-preview" id="empleadoFotoPreview">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <label class="btn btn-soft w-100" for="empleadoFotoInput" style="cursor:pointer;font-size:12px;text-align:center;padding:7px 10px;">
+                                <i class="bi bi-upload me-1"></i>Subir foto
+                            </label>
+                            <input class="d-none" id="empleadoFotoInput" type="file" accept=".jpg,.jpeg,.png,.gif,.webp">
+                            <small class="text-muted text-center" style="font-size:11px;line-height:1.3">JPG, PNG<br>GIF o WEBP</small>
+                        </div>
+                    </div>
+                    <div class="employee-section-grid">
+                        <div class="employee-form-tabs">
+                            <button class="employee-form-tab active" type="button" data-form-pane="pDatosGenerales">
+                                <i class="bi bi-person-lines-fill"></i> Datos generales
+                            </button>
+                            <button class="employee-form-tab" type="button" data-form-pane="pFuncion">
+                                <i class="bi bi-diagram-3"></i> Función
+                            </button>
+                            <button class="employee-form-tab" type="button" data-form-pane="pFamiliares">
+                                <i class="bi bi-people"></i> Datos familiares
+                            </button>
+                        </div>
+
+                        <section class="employee-fieldset employee-form-pane active" id="pDatosGenerales">
+                            <h3 class="employee-fieldset-title"><i class="bi bi-person-lines-fill"></i>Datos generales</h3>
+                            <div class="employee-mini-table">
+                                <div class="employee-form-row"><label class="form-label" for="empleadoCedula">Cédula:</label><input class="form-control" id="empleadoCedula" maxlength="10" placeholder="0102030405"></div>
+                                <div class="employee-form-row"><label class="form-label" for="empleadoTelefono">Teléfono:</label><input class="form-control" id="empleadoTelefono" maxlength="15" placeholder="0999999999"></div>
+                                <div class="employee-form-row"><label class="form-label" for="empleadoEmail">Email:</label><input class="form-control" id="empleadoEmail" type="email" maxlength="100" placeholder="correo@monster.com"></div>
+                                <div class="employee-form-row"><label class="form-label" for="empleadoNacimiento">F. nacimiento:</label><input class="form-control" id="empleadoNacimiento" type="date"></div>
+                                <div class="employee-form-row"><label class="form-label" for="empleadoDireccion">Dirección:</label><input class="form-control" id="empleadoDireccion" maxlength="200" placeholder="Dirección domiciliaria"></div>
+                            </div>
+                        </section>
+
+                        <section class="employee-fieldset employee-form-pane" id="pFuncion">
+                            <h3 class="employee-fieldset-title"><i class="bi bi-diagram-3"></i>Función</h3>
+                            <div class="employee-mini-table">
+                                <div class="employee-form-row"><label class="form-label" for="empleadoDepartamento">Departamento:</label><select class="form-select" id="empleadoDepartamento"></select></div>
+                                <div class="employee-form-row"><label class="form-label" for="empleadoCargo">Cargo:</label><select class="form-select" id="empleadoCargo"></select></div>
+                            </div>
+                        </section>
+
+                        <section class="employee-fieldset employee-form-pane" id="pFamiliares">
+                            <h3 class="employee-fieldset-title"><i class="bi bi-people"></i>Datos familiares</h3>
+                            <div style="padding:24px;text-align:center;color:#a69076;font-size:14px;">
+                                <i class="bi bi-info-circle" style="font-size:28px;display:block;margin-bottom:8px;"></i>
+                                Módulo de familiares no disponible en esta versión.
+                            </div>
+                        </section>
+                    </div>
+                    <div class="employee-actions">
+                        <button class="btn btn-main" type="submit"><i class="bi bi-save me-1"></i> Guardar</button>
+                        <button class="btn btn-soft" type="button" id="nuevoEmpleadoBtn"><i class="bi bi-person-plus me-1"></i> Nuevo</button>
+                        <button class="btn btn-soft" type="button" id="limpiarEmpleadoBtn" title="Limpiar"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="panel employee-tabs-panel">
+            <div class="employee-detail-head">
+                <div class="panel-header px-0 pt-0" style="border:0;padding-bottom:0;">
+                    <div>
+                        <h2 class="panel-title">Empleados registrados</h2>
+                        <p class="panel-copy">Seleccione un empleado de la tabla para cargarlo en el formulario superior.</p>
+                    </div>
+                </div>
+                <div class="employee-search-panel mt-3">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" type="button" data-emp-filter="codigoEmpleado">Código</button>
+                        <button class="filter-tab" type="button" data-emp-filter="apellidos">Apellidos</button>
+                        <button class="filter-tab" type="button" data-emp-filter="primerNombre">Nombres</button>
+                        <button class="filter-tab" type="button" data-emp-filter="cedulaEmpleado">Cédula</button>
+                        <button class="filter-tab" type="button" data-emp-filter="email">Email</button>
+                    </div>
+                    <div class="search-actions">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input class="form-control" id="buscarEmpleadoCrud" type="text" placeholder="Buscar por código">
+                        </div>
+                        <button class="btn btn-main" type="button" id="buscarEmpleadoBtn"><i class="bi bi-search me-1"></i> Buscar</button>
+                        <button class="btn btn-soft" type="button" id="limpiarBusquedaBtn"><i class="bi bi-eraser me-1"></i> Limpiar</button>
+                    </div>
+                </div>
+                <div class="table-responsive employee-results-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Código</th><th>Foto</th><th>Apellidos</th><th>Nombres</th><th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="empleadosCrudBody">
+                            <tr><td colspan="5" class="empty-row">Cargando empleados...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- TAB: DEPARTAMENTOS -->
+    <section class="tab-pane" id="departamentosTab">
+        <section class="page-head">
+            <div>
+                <div class="page-kicker">Recursos humanos</div>
+                <h1 class="page-title">Mantenimiento de Departamentos</h1>
+                <p class="page-copy">Operaciones de consulta, registro, edición y eliminación.</p>
+            </div>
+            <button class="btn btn-main mt-3 mt-md-0" type="button" id="nuevoDepartamentoBtn">
+                <i class="bi bi-plus-lg me-1"></i> Nuevo departamento
+            </button>
+        </section>
+        <section class="panel">
+            <div class="panel-header">
+                <div><h2 class="panel-title">Listado</h2><p class="panel-copy">Departamentos registrados en la base de datos.</p></div>
+                <div class="search-box"><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" id="buscarDepartamento" type="text" placeholder="Buscar departamento"></div></div>
+            </div>
+            <div class="department-results" id="departamentosBody">
+                <div class="empty-row">Cargando departamentos...</div>
+            </div>
+        </section>
+    </section>
+
+    <!-- TAB: CARGOS -->
+    <section class="tab-pane" id="cargosTab">
+        <section class="page-head">
+            <div>
+                <div class="page-kicker">Modelo de negocio</div>
+                <h1 class="page-title">Gestión de Cargos</h1>
+                <p class="page-copy">Cargos por departamento para asignarlos directamente al registrar empleados.</p>
+            </div>
+        </section>
+        <section class="panel">
+            <div class="panel-header"><div><h2 class="panel-title">Mantenimiento de cargos</h2><p class="panel-copy">Seleccione un departamento, mantenga sus cargos y asigne esos cargos a empleados.</p></div></div>
+            <div class="cargo-workspace">
+                <div class="cargo-toolbar">
+                    <h3>Catálogo por departamento</h3>
+                    <div class="cargo-toolbar-actions">
+                        <button class="btn btn-main" type="button" id="nuevoCargoBtn"><i class="bi bi-plus-lg me-1"></i> Nuevo cargo</button>
+                        <button class="btn btn-soft" type="button" id="editarCargoBtn"><i class="bi bi-pencil-square me-1"></i> Editar</button>
+                        <button class="btn btn-danger-soft" type="button" id="eliminarCargoBtn"><i class="bi bi-trash3 me-1"></i> Eliminar</button>
+                    </div>
+                </div>
+                <div class="cargo-controls">
+                    <div><label class="form-label" for="cargoDepartamentoFiltro">Departamento</label><select class="form-select" id="cargoDepartamentoFiltro"></select></div>
+                    <div><label class="form-label" for="buscarCargo">Buscar por cargo</label><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" id="buscarCargo" placeholder="Código o descripción"></div></div>
+                </div>
+                <label class="form-label">Cargos del departamento</label>
+                <div class="cargo-list" id="cargosListBox"></div>
+                <div class="cargo-note">El cargo Jefe de Departamento se mantiene como base del departamento. Los cargos adicionales se crean, editan o eliminan desde los botones superiores.</div>
+            </div>
+        </section>
+    </section>
+
+} else {
+    <section class="page-head">
+        <div>
+            <div class="page-kicker">Monster Enterprise</div>
+            <h1 class="page-title">Centro de trabajo</h1>
+            <p class="page-copy">Tu sesión fue validada correctamente.</p>
+        </div>
+    </section>
+    <section class="home-grid">
+        <div class="panel welcome-panel">
+            <h2>Hola, @(string.IsNullOrWhiteSpace(codigoUsuario) ? "usuario" : codigoUsuario)</h2>
+            <p>Monster Enterprise organiza empleados, departamentos y cargos desde una experiencia centralizada. Los módulos administrativos aparecen según el perfil asignado.</p>
+            <div class="home-actions">
+                <div class="action-tile"><i class="bi bi-person-check"></i><strong>Sesión activa</strong><span>Acceso validado en el sistema.</span></div>
+                <div class="action-tile"><i class="bi bi-shield-lock"></i><strong>Permisos controlados</strong><span>El CRUD de empleados requiere perfil RRHH.</span></div>
+            </div>
+        </div>
+        <aside class="panel status-panel">
+            <div class="status-item"><span>Usuario</span><strong>@(string.IsNullOrWhiteSpace(codigoUsuario) ? "Usuario" : codigoUsuario)</strong></div>
+            <div class="status-item"><span>Módulo actual</span><strong>Inicio</strong></div>
+            <div class="status-item"><span>Gestión de empleados</span><strong>No disponible para este perfil</strong></div>
+        </aside>
+    </section>
+}
+</main>
+
+<script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
+<script src="@Url.Content("~/Scripts/sweetalert2.all.min.js")"></script>
+@if (puedeGestionarDepartamentos) {
+<script>
+const logoUrl      = "@Url.Content("~/Content/img/monster-logo.png")";
+const apiDep       = "@Url.Content("~/api/departamentos")";
+const apiEmp       = "@Url.Content("~/api/empleados")";
+const apiJefatura  = "@Url.Content("~/api/empleados/jefatura-disponibles")";
+const apiCargos    = "@Url.Content("~/api/cargos")";
+
+let departamentos = [], empleados = [], empleadosCrud = [], cargos = [];
+let empleadoEditando = false, empleadoSeleccionado = null;
+let filtroCampo = "codigoEmpleado", cargoSeleccionado = "";
+let deptosInit = false, cargosInit = false;
+
+// ─── INICIO ─────────────────────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all([cargarDepartamentos(), cargarCargos()]);
+    await cargarEmpleadosCrud();
+    pintarDepartamentosSelect();
+    pintarCargosEmpleado();
+});
+
+// ─── TABS ────────────────────────────────────────────────────────────────────
+document.querySelectorAll(".module-tab").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.tabTarget;
+    document.querySelectorAll(".module-tab").forEach(x => x.classList.toggle("active", x.dataset.tabTarget === id));
+    document.querySelectorAll(".tab-pane").forEach(x => x.classList.toggle("active", x.id === id));
+    if (id === "departamentosTab" && !deptosInit) { deptosInit = true; pintarDepartamentos(); }
+    if (id === "cargosTab" && !cargosInit) { cargosInit = true; pintarCargos(); }
+}));
+
+// ─── FORM TABS ───────────────────────────────────────────────────────────────
+document.querySelectorAll(".employee-form-tab").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.formPane;
+    document.querySelectorAll(".employee-form-tab").forEach(x => x.classList.toggle("active", x.dataset.formPane === id));
+    document.querySelectorAll(".employee-form-pane").forEach(x => x.classList.toggle("active", x.id === id));
+}));
+
+// ─── FILTER TABS ─────────────────────────────────────────────────────────────
+document.querySelectorAll(".filter-tab").forEach(b => b.addEventListener("click", () => {
+    filtroCampo = b.dataset.empFilter;
+    document.querySelectorAll(".filter-tab").forEach(x => x.classList.toggle("active", x.dataset.empFilter === filtroCampo));
+    const labels = { codigoEmpleado:"código", apellidos:"apellidos", primerNombre:"nombres", cedulaEmpleado:"cédula", email:"email" };
+    document.getElementById("buscarEmpleadoCrud").placeholder = "Buscar por " + (labels[filtroCampo] || filtroCampo);
+}));
+
+// ─── SEARCH ──────────────────────────────────────────────────────────────────
+document.getElementById("buscarEmpleadoBtn").addEventListener("click", buscarEmpleados);
+document.getElementById("limpiarBusquedaBtn").addEventListener("click", () => {
+    document.getElementById("buscarEmpleadoCrud").value = "";
+    pintarEmpleadosCrud(empleadosCrud);
+});
+document.getElementById("buscarEmpleadoCrud").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); buscarEmpleados(); } });
+
+function buscarEmpleados() {
+    const q = (document.getElementById("buscarEmpleadoCrud").value || "").trim().toLowerCase();
+    if (!q) { pintarEmpleadosCrud(empleadosCrud); return; }
+    pintarEmpleadosCrud(empleadosCrud.filter(x => String(x[filtroCampo] || "").toLowerCase().includes(q)));
+}
+
+// ─── BÚSQUEDA DEPARTAMENTO ───────────────────────────────────────────────────
+document.getElementById("buscarDepartamento").addEventListener("input", () => {
+    const q = document.getElementById("buscarDepartamento").value.toLowerCase();
+    pintarDepartamentos(departamentos.filter(d =>
+        (d.codigoDepartamento||"").toLowerCase().includes(q) ||
+        (d.nombreDepartamento||"").toLowerCase().includes(q) ||
+        (d.nombreEmpleadoJefe||"").toLowerCase().includes(q)
+    ));
+});
+
+document.getElementById("buscarCargo").addEventListener("input", () => pintarCargos());
+document.getElementById("cargoDepartamentoFiltro").addEventListener("change", () => pintarCargos());
+
+// ─── CARGA DE DATOS ──────────────────────────────────────────────────────────
+async function cargarDepartamentos() {
+    departamentos = await fetchJson(apiDep) || [];
+    pintarDepartamentos();
+    pintarFiltrosDepartamento();
+}
+async function cargarCargos() {
+    cargos = await fetchJson(apiCargos) || [];
+}
+async function cargarEmpleadosCrud() {
+    empleadosCrud = await fetchJson(apiEmp) || [];
+    pintarEmpleadosCrud(empleadosCrud);
+}
+
+// ─── RENDER EMPLEADOS ────────────────────────────────────────────────────────
+function pintarEmpleadosCrud(lista) {
+    const tbody = document.getElementById("empleadosCrudBody");
+    if (!lista.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Sin empleados para mostrar.</td></tr>'; return; }
+    tbody.innerHTML = lista.map(x => {
+        const prot = empleadoProtegido(x);
+        const foto = x.foto && x.foto !== "sin-foto.png"
+            ? `<span class="employee-photo"><img src="@Url.Content("~/Content/FotosEmpleados/")${x.foto}" onerror="this.parentNode.innerHTML='${iniciales(x.apellidos, x.primerNombre)}'"></span>`
+            : `<span class="employee-photo">${iniciales(x.apellidos, x.primerNombre)}</span>`;
+        const acciones = `<button class="btn btn-main btn-sm me-1" onclick="event.stopPropagation();cargarEmpleado('${e(x.codigoEmpleado)}')" title="Cargar"><i class="bi bi-check2-circle me-1"></i>Cargar</button>` +
+            `<button class="btn btn-edit icon-btn" onclick="event.stopPropagation();cargarEmpleado('${e(x.codigoEmpleado)}')" title="Editar"><i class="bi bi-pencil-square"></i></button>` +
+            (prot ? "" : `<button class="btn btn-danger-soft icon-btn" onclick="event.stopPropagation();confirmarEliminarEmpleado('${e(x.codigoEmpleado)}')" title="Eliminar"><i class="bi bi-trash3"></i></button>`);
+        return `<tr class="employee-select-row" onclick="cargarEmpleado('${e(x.codigoEmpleado)}')">
+            <td><span class="code-pill">${e(x.codigoEmpleado)}</span></td>
+            <td>${foto}</td>
+            <td>${e(x.apellidos||"—")}</td>
+            <td>${e((x.primerNombre||"") + (x.segundoNombre ? " "+x.segundoNombre : ""))}</td>
+            <td class="text-end">${acciones}</td>
+        </tr>`;
+    }).join("");
+}
+
+// ─── RENDER DEPARTAMENTOS ────────────────────────────────────────────────────
+function pintarDepartamentos(lista) {
+    lista = lista || departamentos;
+    const cont = document.getElementById("departamentosBody");
+    if (!lista.length) { cont.innerHTML = '<div class="empty-row">Sin departamentos.</div>'; return; }
+    cont.innerHTML = lista.map(d => {
+        const jefe = d.nombreEmpleadoJefe || "Sin asignar";
+        const ini = inicialesJefe(jefe, d.codigoEmpleadoJefe);
+        return `<div class="department-card">
+            <span class="code-pill">${e(d.codigoDepartamento)}</span>
+            <span><span class="department-title">${e(d.nombreDepartamento)}</span><span class="department-meta">Número ${e(d.numeroDepartamento)} | Asignado ${e(d.fechaInicioJefatura||"")}</span></span>
+            <span class="responsable-cell"><span class="responsable-avatar">${ini}</span><span><span class="responsable-name">${e(jefe)}</span><span class="responsable-code">${e(d.codigoEmpleadoJefe||"")}</span></span></span>
+            <span class="result-actions">
+                <button class="btn btn-edit icon-btn" onclick="modalDepartamento('${e(d.codigoDepartamento)}')" title="Editar"><i class="bi bi-pencil-square"></i></button>
+                <button class="btn btn-danger-soft icon-btn" onclick="eliminarDepartamento('${e(d.codigoDepartamento)}')" title="Eliminar"><i class="bi bi-trash3"></i></button>
+            </span>
+        </div>`;
+    }).join("");
+}
+
+// ─── RENDER CARGOS ───────────────────────────────────────────────────────────
+function pintarCargos() {
+    const q = (document.getElementById("buscarCargo").value||"").toLowerCase();
+    const dep = document.getElementById("cargoDepartamentoFiltro").value;
+    const lista = cargos.filter(c =>
+        (!dep || c.codigoDepartamento === dep) &&
+        (!q || (c.codigoCargo||"").toLowerCase().includes(q) || (c.descripcionCargo||"").toLowerCase().includes(q))
+    ).filter(c => !cargoProtegido(c));
+    const box = document.getElementById("cargosListBox");
+    if (!lista.length) { box.innerHTML = '<div class="empty-row">Sin cargos disponibles</div>'; return; }
+    box.innerHTML = lista.map(c => {
+        const dep = departamentos.find(d => d.codigoDepartamento === c.codigoDepartamento);
+        const activo = c.codigoCargo === cargoSeleccionado ? " active" : "";
+        return `<button class="cargo-modal-row${activo}" type="button" data-cargo="${e(c.codigoCargo)}" onclick="seleccionarCargo('${e(c.codigoCargo)}')">
+            <i class="bi bi-person-badge"></i>
+            <span><strong>${e(c.descripcionCargo)}</strong><span>${e(dep?dep.nombreDepartamento:c.codigoDepartamento)}</span></span>
+            <span class="cargo-modal-chip">${e(c.codigoCargo)}</span>
+        </button>`;
+    }).join("");
+}
+
+function seleccionarCargo(cod) { cargoSeleccionado = cod; pintarCargos(); }
+
+// ─── FILTROS ─────────────────────────────────────────────────────────────────
+function pintarFiltrosDepartamento() {
+    const opts = '<option value="">Todos</option>' + departamentos.map(d => `<option value="${e(d.codigoDepartamento)}">${e(d.nombreDepartamento)}</option>`).join("");
+    document.getElementById("cargoDepartamentoFiltro").innerHTML = opts;
+}
+function pintarDepartamentosSelect() {
+    const sel = document.getElementById("empleadoDepartamento");
+    sel.innerHTML = '<option value="">Seleccione un departamento</option>' + departamentos.map(d => `<option value="${e(d.codigoDepartamento)}">${e(d.nombreDepartamento)}</option>`).join("");
+}
+function pintarCargosEmpleado() {
+    const dep = document.getElementById("empleadoDepartamento").value;
+    const lista = cargos.filter(c => c.codigoDepartamento === dep);
+    document.getElementById("empleadoCargo").innerHTML = '<option value="">Seleccione un cargo</option>' + lista.map(c => `<option value="${e(c.codigoCargo)}">${e(c.descripcionCargo)}</option>`).join("");
+}
+document.getElementById("empleadoDepartamento").addEventListener("change", pintarCargosEmpleado);
+
+// ─── CARGAR EMPLEADO EN FORMULARIO ───────────────────────────────────────────
+function cargarEmpleado(cod) {
+    const x = empleadosCrud.find(e => e.codigoEmpleado === cod);
+    if (!x) return;
+    const prot = empleadoProtegido(x);
+    empleadoEditando = true;
+    empleadoSeleccionado = x;
+    document.getElementById("empleadoFormTitulo").textContent = prot ? "CRUD Empleado - RRHH (edición parcial)" : "Editar Empleado";
+    document.getElementById("empleadoCodigo").value        = x.codigoEmpleado || "";
+    document.getElementById("empleadoApellidos").value     = x.apellidos || "";
+    document.getElementById("empleadoPrimerNombre").value  = x.primerNombre || "";
+    document.getElementById("empleadoSegundoNombre").value = x.segundoNombre || "";
+    document.getElementById("empleadoCedula").value        = x.cedulaEmpleado || "";
+    document.getElementById("empleadoTelefono").value      = x.telefono || "";
+    document.getElementById("empleadoEmail").value         = x.email || "";
+    document.getElementById("empleadoNacimiento").value    = x.fechaNacimiento || "";
+    document.getElementById("empleadoDireccion").value     = x.direccion || "";
+    pintarCargosEmpleado();
+    document.getElementById("empleadoDepartamento").value  = x.codigoDepartamento || "";
+    pintarCargosEmpleado();
+    document.getElementById("empleadoCargo").value         = x.codigoCargo || "";
+    bloquearFormParcial(prot);
+    actualizarFotoPreview(x.apellidos, x.primerNombre, x.foto);
+    document.querySelector(".employee-crud-panel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function actualizarFotoPreview(apellidos, primerNombre, foto) {
+    const prev = document.getElementById("empleadoFotoPreview");
+    if (foto && foto !== "sin-foto.png") {
+        prev.innerHTML = `<img src="@Url.Content("~/Content/FotosEmpleados/")${encodeURIComponent(foto)}" onerror="this.parentNode.innerHTML='<i class=\\'bi bi-person\\'></i>'">`;
+    } else {
+        const ini = iniciales(apellidos, primerNombre);
+        prev.innerHTML = ini ? `<span>${ini}</span>` : '<i class="bi bi-person"></i>';
+    }
+}
+
+document.getElementById("empleadoFotoInput").addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+        document.getElementById("empleadoFotoPreview").innerHTML = `<img src="${ev.target.result}">`;
+    };
+    reader.readAsDataURL(file);
+});
+
+// ─── RESTRICCIONES DE CAMPOS ──────────────────────────────────────────────────
+["empleadoApellidos","empleadoPrimerNombre","empleadoSegundoNombre"].forEach(id => {
+    document.getElementById(id).addEventListener("input", function() {
+        this.value = this.value.replace(/[0-9]/g, "");
+        autoEmail();
+    });
+});
+["empleadoCedula","empleadoTelefono"].forEach(id => {
+    document.getElementById(id).addEventListener("input", function() {
+        this.value = this.value.replace(/[^0-9]/g, "");
+    });
+});
+
+// ─── EMAIL AUTOMÁTICO ────────────────────────────────────────────────────────
+function autoEmail() {
+    if (empleadoEditando) return;
+    const emailInput = document.getElementById("empleadoEmail");
+    const ap = (document.getElementById("empleadoApellidos").value || "").trim();
+    const p1 = (document.getElementById("empleadoPrimerNombre").value || "").trim();
+    const p2 = (document.getElementById("empleadoSegundoNombre").value || "").trim();
+    const primerApellido = ap.split(/\s+/)[0] || "";
+    if (!p1 || !primerApellido) { emailInput.value = ""; return; }
+    const normalizar = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+    const base = normalizar(p1[0]) + (p2 ? normalizar(p2[0]) : "") + normalizar(primerApellido);
+    const usados = empleadosCrud.map(x => (x.email||"").split("@@")[0].toLowerCase());
+    let candidato = base;
+    let n = 1;
+    while (usados.includes(candidato)) { candidato = base + n++; }
+    emailInput.value = candidato + "@@monster.edu.ec";
+}
+
+// ─── FORM SUBMIT ─────────────────────────────────────────────────────────────
+document.getElementById("empleadoForm").addEventListener("submit", async function(ev) {
+    ev.preventDefault();
+    const cod      = document.getElementById("empleadoCodigo").value.trim();
+    const apellidos = document.getElementById("empleadoApellidos").value.trim();
+    const primerN  = document.getElementById("empleadoPrimerNombre").value.trim();
+    const segundoN = document.getElementById("empleadoSegundoNombre").value.trim();
+    const cedula   = document.getElementById("empleadoCedula").value.trim();
+    const tel      = document.getElementById("empleadoTelefono").value.trim();
+    const email    = document.getElementById("empleadoEmail").value.trim();
+    const dep      = document.getElementById("empleadoDepartamento").value;
+    const cargo    = document.getElementById("empleadoCargo").value;
+    if (/[0-9]/.test(apellidos + primerN + segundoN)) { abrirPaneDatosGenerales(); mostrarError("Apellidos y nombres no deben contener números."); return; }
+    if (!apellidos) { abrirPaneDatosGenerales(); mostrarError("Los apellidos son obligatorios."); return; }
+    if (!primerN)   { abrirPaneDatosGenerales(); mostrarError("El primer nombre es obligatorio."); return; }
+    if (!cedula)    { abrirPaneDatosGenerales(); mostrarError("La cédula es obligatoria."); return; }
+    if (!/^[0-9]{10}$/.test(cedula)) { abrirPaneDatosGenerales(); mostrarError("La cédula debe tener exactamente 10 dígitos."); return; }
+    if (!tel)       { abrirPaneDatosGenerales(); mostrarError("El teléfono es obligatorio."); return; }
+    if (!/^[0-9]{7,15}$/.test(tel)) { abrirPaneDatosGenerales(); mostrarError("El teléfono debe tener entre 7 y 15 dígitos."); return; }
+    if (!email)     { abrirPaneDatosGenerales(); mostrarError("El email es obligatorio."); return; }
+    if (!/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email)) { abrirPaneDatosGenerales(); mostrarError("El email no tiene formato válido."); return; }
+    const esProtegido = empleadoEditando && empleadoProtegido(empleadoSeleccionado);
+    const depFinal   = esProtegido ? (empleadoSeleccionado?.codigoDepartamento || dep) : dep;
+    const cargoFinal = esProtegido ? (empleadoSeleccionado?.codigoCargo || cargo) : cargo;
+    if (!esProtegido && !depFinal)   { abrirPaneFuncion(); mostrarError("Seleccione un departamento."); return; }
+    if (!esProtegido && !cargoFinal) { abrirPaneFuncion(); mostrarError("Seleccione un cargo."); return; }
+    if (!empleadoEditando && empleadosCrud.some(x => x.codigoEmpleado === cod)) { mostrarError("Ya existe un empleado con ese código."); return; }
+    const data = {
+        CodigoEmpleado:    empleadoEditando ? cod : null,
+        PrimerNombre:      primerN,
+        SegundoNombre:     segundoN,
+        Apellidos:         apellidos,
+        Telefono:          tel,
+        Email:             email,
+        CedulaEmpleado:    cedula,
+        FechaNacimiento:   document.getElementById("empleadoNacimiento").value || "1990-01-01",
+        Direccion:         document.getElementById("empleadoDireccion").value.trim() || "Sin dirección",
+        Foto:              empleadoSeleccionado?.foto || "sin-foto.png",
+        CodigoDepartamento: depFinal,
+        CodigoCargo:        cargoFinal
+    };
+    // Subir foto si hay archivo nuevo seleccionado
+    const archivoFoto = document.getElementById("empleadoFotoInput").files[0];
+    if (archivoFoto) {
+        try {
+            const fd = new FormData();
+            fd.append("foto", archivoFoto);
+            const res = await fetch("@Url.Action("SubirFotoEmpleado", "Home")", { method: "POST", body: fd });
+            const resultado = await res.json();
+            if (res.ok && resultado.ok) {
+                data.Foto = resultado.nombreArchivo;
+            } else {
+                mostrarError(resultado.mensaje || "No se pudo subir la foto.");
+                return;
+            }
+        } catch { mostrarError("Error al subir la foto."); return; }
+    }
+    const url = empleadoEditando ? `${apiEmp}/actualizar/${encodeURIComponent(cod)}` : apiEmp;
+    try {
+        await fetchPost(url, data);
+        await cargarEmpleadosCrud();
+        limpiarEmpleadoForm();
+        toast(empleadoEditando ? "Empleado actualizado" : "Empleado registrado");
+    } catch(ex) { mostrarError(ex.message); }
+});
+
+// ─── LIMPIAR / NUEVO ─────────────────────────────────────────────────────────
+document.getElementById("nuevoEmpleadoBtn").addEventListener("click", limpiarEmpleadoForm);
+document.getElementById("limpiarEmpleadoBtn").addEventListener("click", limpiarEmpleadoForm);
+function limpiarEmpleadoForm() {
+    empleadoEditando = false;
+    empleadoSeleccionado = null;
+    bloquearFormParcial(false);
+    document.getElementById("empleadoFormTitulo").textContent = "CRUD Empleado";
+    document.getElementById("empleadoCodigo").value = "xxx";
+    ["empleadoApellidos","empleadoPrimerNombre","empleadoSegundoNombre","empleadoCedula","empleadoTelefono","empleadoEmail","empleadoNacimiento","empleadoDireccion"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("empleadoDepartamento").value = "";
+    pintarCargosEmpleado();
+    document.getElementById("empleadoFotoInput").value = "";
+    document.getElementById("empleadoFotoPreview").innerHTML = '<i class="bi bi-person"></i>';
+}
+
+// ─── ELIMINAR EMPLEADO ───────────────────────────────────────────────────────
+async function confirmarEliminarEmpleado(cod) {
+    const emp = empleadosCrud.find(x => x.codigoEmpleado === cod);
+    if (empleadoProtegido(emp)) { mostrarError("Joffre Gomez/RRHH es predefinido. Ese empleado no se puede eliminar."); return; }
+    const r = await Swal.fire({ icon:"warning", title:"Eliminar empleado", text:"Esta acción quitará el registro seleccionado.", showCancelButton:true, confirmButtonText:"Eliminar", cancelButtonText:"Cancelar", confirmButtonColor:"#073a40", cancelButtonColor:"#a69076" });
+    if (!r.isConfirmed) return;
+    try {
+        await fetchPost(`${apiEmp}/eliminar/${encodeURIComponent(cod)}`, null);
+        await cargarEmpleadosCrud();
+        if (empleadoSeleccionado?.codigoEmpleado === cod) limpiarEmpleadoForm();
+        toast("Empleado eliminado");
+    } catch(ex) { mostrarError(ex.message); }
+}
+
+// ─── MODAL DEPARTAMENTO ──────────────────────────────────────────────────────
+document.getElementById("nuevoDepartamentoBtn").addEventListener("click", () => modalDepartamento(null));
+async function modalDepartamento(cod) {
+    const edit = departamentos.find(d => d.codigoDepartamento === cod);
+    const jefeOpts = (await fetchJson(apiJefatura) || []).concat(edit ? (empleadosCrud.filter(x => x.codigoEmpleado === edit.codigoEmpleadoJefe)) : []);
+    const html = modalBase(edit ? "Editar departamento":"Nuevo departamento", "Seleccione responsable y datos del departamento.",
+        `<div><label class="form-label">Código</label><input id="mCodigo" class="form-control" maxlength="3" value="${e(edit?.codigoDepartamento||"")}" ${edit?"readonly":""}></div>` +
+        `<div class="cargo-modal-full"><label class="form-label">Nombre</label><input id="mNombre" class="form-control" value="${e(edit?.nombreDepartamento||"")}"></div>` +
+        `<div class="cargo-modal-full"><label class="form-label">Responsable</label><select id="mJefe" class="form-select">${jefeOpts.map(x=>`<option value="${e(x.codigoEmpleado)}" ${edit?.codigoEmpleadoJefe===x.codigoEmpleado?"selected":""}>${e(x.codigoEmpleado)} - ${e(x.nombreCompleto||x.apellidos)}</option>`).join("")}</select></div>`
+    );
+    const r = await modalForm(html);
+    if (!r) return;
+    const data = { CodigoDepartamento: val("mCodigo"), NombreDepartamento: val("mNombre"), CodigoEmpleadoJefe: val("mJefe"), FechaInicioJefatura: hoy() };
+    try {
+        await fetchPost(edit ? `${apiDep}/actualizar/${encodeURIComponent(edit.codigoDepartamento)}` : apiDep, data);
+        await cargarDepartamentos();
+        toast(edit ? "Departamento actualizado":"Departamento registrado");
+    } catch(ex) { mostrarError(ex.message); }
+}
+async function eliminarDepartamento(cod) {
+    const r = await Swal.fire({ icon:"warning", title:"Eliminar departamento", text:"Esta acción quitará el registro.", showCancelButton:true, confirmButtonText:"Eliminar", cancelButtonText:"Cancelar", confirmButtonColor:"#073a40", cancelButtonColor:"#a69076" });
+    if (!r.isConfirmed) return;
+    try { await fetchPost(`${apiDep}/eliminar/${encodeURIComponent(cod)}`, null); await cargarDepartamentos(); toast("Departamento eliminado"); }
+    catch(ex) { mostrarError(ex.message); }
+}
+
+// ─── MODAL CARGO ─────────────────────────────────────────────────────────────
+document.getElementById("nuevoCargoBtn").addEventListener("click", () => abrirModalCargo(null, "nuevo"));
+document.getElementById("editarCargoBtn").addEventListener("click", () => {
+    if (!cargoSeleccionado) { mostrarError("Seleccione un cargo para editar."); return; }
+    const c = cargos.find(x => x.codigoCargo === cargoSeleccionado);
+    if (cargoProtegido(c)) { mostrarError("Los cargos Jefe de Departamento no se pueden modificar."); return; }
+    abrirModalCargo(c, "editar");
+});
+document.getElementById("eliminarCargoBtn").addEventListener("click", async () => {
+    if (!cargoSeleccionado) { mostrarError("Seleccione un cargo para eliminar."); return; }
+    const c = cargos.find(x => x.codigoCargo === cargoSeleccionado);
+    if (cargoProtegido(c)) { mostrarError("Los cargos Jefe de Departamento no se pueden eliminar."); return; }
+    const impacto = await fetchJson(`${apiCargos}/${encodeURIComponent(cargoSeleccionado)}/impacto-eliminacion`);
+    const txt = impacto?.empleadosAsignados > 0 ? `Este cargo está asignado a ${impacto.empleadosAsignados} empleado(s).` : "El cargo será eliminado del departamento.";
+    const r = await Swal.fire({ icon:"warning", title:"Eliminar cargo", text:txt, showCancelButton:true, confirmButtonText:"Eliminar", cancelButtonText:"Cancelar", confirmButtonColor:"#073a40", cancelButtonColor:"#a69076" });
+    if (!r.isConfirmed) return;
+    try { await fetchPost(`${apiCargos}/eliminar/${encodeURIComponent(cargoSeleccionado)}`, null); cargoSeleccionado = ""; await cargarCargos(); pintarCargos(); toast("Cargo eliminado"); }
+    catch(ex) { mostrarError(ex.message); }
+});
+
+async function abrirModalCargo(cargo, modo) {
+    const dep = cargo?.codigoDepartamento || document.getElementById("cargoDepartamentoFiltro").value || "";
+    const titulo = modo === "editar" ? "Editar cargo" : "Nuevo cargo";
+    const subtitulo = modo === "editar" ? "Actualice la descripción del cargo." : "Registre un nuevo cargo para el departamento.";
+    const html = modalBase(titulo, subtitulo,
+        `<div><label class="form-label">Departamento</label><select id="mDep" class="form-select">${departamentos.map(d=>`<option value="${e(d.codigoDepartamento)}" ${dep===d.codigoDepartamento?"selected":""}>${e(d.nombreDepartamento)}</option>`).join("")}</select></div>` +
+        `<div><label class="form-label">Descripción</label><input id="mDesc" class="form-control" value="${e(cargo?.descripcionCargo||"")}" placeholder="Analista investigador"></div>`
+    );
+    const r = await modalForm(html);
+    if (!r) return;
+    const data = { CodigoDepartamento: val("mDep"), DescripcionCargo: val("mDesc") };
+    if (!data.CodigoDepartamento || !data.DescripcionCargo) { mostrarError("Seleccione departamento y describa el cargo."); return; }
+    try {
+        await fetchPost(modo==="editar" ? `${apiCargos}/actualizar/${encodeURIComponent(cargo.codigoCargo)}` : apiCargos, data);
+        await cargarCargos(); pintarCargos(); toast(modo==="editar"?"Cargo actualizado":"Cargo registrado");
+    } catch(ex) { mostrarError(ex.message); }
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function normalizarTexto(s) {
+    return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+}
+function empleadoProtegido(emp) {
+    if (!emp) return false;
+    const nombre = normalizarTexto([emp.primerNombre, emp.segundoNombre, emp.apellidos].filter(Boolean).join(" "));
+    const esJoffreGomez = nombre.includes("joffre") && nombre.includes("gomez");
+    const esCodigoBase  = (emp.codigoEmpleado||"").trim().toUpperCase() === "E01";
+    const esRrhh        = (emp.codigoDepartamento||"").trim().toUpperCase() === "D00";
+    return esRrhh && (esJoffreGomez || esCodigoBase);
+}
+function bloquearFormParcial(protegido) {
+    ["empleadoDepartamento","empleadoCargo"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = protegido;
+    });
+    ["empleadoApellidos","empleadoPrimerNombre","empleadoSegundoNombre","empleadoCedula",
+     "empleadoTelefono","empleadoEmail","empleadoNacimiento","empleadoDireccion","empleadoFotoInput"
+    ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+    });
+}
+function cargoProtegido(c) {
+    if (!c) return false;
+    const d = String(c.descripcionCargo||"").toLowerCase();
+    return Boolean(c.preestablecido) || d === "jefe de departamento" || d === "jefe de proyecto";
+}
+function iniciales(apellidos, primerNombre) {
+    const a = (apellidos||"").trim()[0] || "";
+    const p = (primerNombre||"").trim()[0] || "";
+    return (a + p).toUpperCase() || "?";
+}
+function inicialesJefe(nombre, codigo) {
+    const partes = (nombre||"").split(" ").filter(Boolean);
+    if (partes.length >= 2) return (partes[0][0] + partes[1][0]).toUpperCase();
+    if (partes.length === 1) return partes[0].slice(0,2).toUpperCase();
+    return (codigo||"??").slice(0,2).toUpperCase();
+}
+function modalBase(titulo, subtitulo, body) {
+    return `<div class="cargo-modal-head"><span class="cargo-modal-logo"><img src="${logoUrl}" alt="Monster"></span><div><h3 class="cargo-modal-title">${titulo}</h3><span class="cargo-modal-subtitle">${subtitulo}</span></div></div><div class="cargo-modal-body"><div class="cargo-modal-grid">${body}</div></div>`;
+}
+async function modalForm(html) {
+    const r = await Swal.fire({ customClass:{popup:"cargo-swal"}, width:760, html, showCancelButton:true, confirmButtonText:"Guardar", cancelButtonText:"Cancelar", confirmButtonColor:"#073a40", cancelButtonColor:"#a69076", focusConfirm:false });
+    return r.isConfirmed;
+}
+async function fetchJson(url) { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } }
+async function fetchPost(url, data) {
+    const opts = { method:"POST" };
+    if (data) { opts.headers = {"Content-Type":"application/json"}; opts.body = JSON.stringify(data); }
+    const r = await fetch(url, opts);
+    let body; try { body = await r.json(); } catch { body = {}; }
+    if (!r.ok || body.exito === false) throw new Error(body.mensaje || body.error || "Error al procesar la solicitud.");
+    return body;
+}
+function val(id) { return (document.getElementById(id)?.value||"").trim(); }
+function hoy() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function mostrarError(txt) { Swal.fire({ icon:"error", title:"Revisa la información", text:txt, confirmButtonColor:"#073a40" }); }
+function abrirPaneDatosGenerales() { abrirFormPane("pDatosGenerales"); }
+function abrirPaneFuncion() { abrirFormPane("pFuncion"); }
+function abrirFormPane(id) {
+    document.querySelectorAll(".employee-form-tab").forEach(b => b.classList.toggle("active", b.dataset.formPane === id));
+    document.querySelectorAll(".employee-form-pane").forEach(p => p.classList.toggle("active", p.id === id));
+}
+function toast(title) { Swal.fire({ toast:true, position:"top-end", icon:"success", title, showConfirmButton:false, timer:1500 }); }
+function e(v) { return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+}
+</body>
+</html>
