@@ -1,0 +1,115 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "Login | MongoDB GR02";
+    var error = ViewBag.Error as string;
+    var codigoUsuario = ViewBag.CodigoUsuario as string ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap-icons/bootstrap-icons.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/sweetalert2/sweetalert2.min.css")">
+    <style>
+        :root { --primary:#073a40; --secondary:#06323b; --gold:#a69076; --light:#f2f2f2; }
+        * { box-sizing: border-box; }
+        body { color: var(--light); font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+        .login-page { background: radial-gradient(circle at 50% 42%, rgba(242,242,242,.12), transparent 24%), radial-gradient(circle at 68% 42%, rgba(7,58,64,.54), transparent 34%), linear-gradient(90deg, rgba(32,37,38,.92) 0%, rgba(32,37,38,.90) 38%, rgba(25,55,57,.92) 53%, rgba(7,58,64,.93) 70%, rgba(6,50,59,.96) 100%); display:flex; flex-direction:column; min-height:100vh; position:relative; }
+        .login-page::before { background: linear-gradient(120deg, transparent 0 28%, rgba(242,242,242,.08) 28.2%, transparent 28.7%), linear-gradient(148deg, transparent 0 62%, rgba(166,144,118,.16) 62.2%, transparent 62.5%), repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 92px); content:""; inset:0; opacity:.78; pointer-events:none; position:absolute; }
+        .top-brand { align-items:center; display:flex; justify-content:space-between; padding:34px 48px; position:relative; z-index:1; }
+        .brand-lockup { align-items:center; display:flex; gap:16px; }
+        .brand-symbol { align-items:center; border:1px solid var(--gold); border-radius:8px; display:inline-flex; height:52px; justify-content:center; width:52px; }
+        .brand-logo { height:36px; object-fit:contain; width:36px; }
+        .brand-name { color:#fff; font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:30px; font-weight:850; letter-spacing:.22em; line-height:1; }
+        .brand-subtitle { color:var(--gold); font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:12px; letter-spacing:.34em; margin-top:8px; text-transform:uppercase; }
+        .brand-slogan { color:rgba(242,242,242,.90); font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:13px; font-weight:700; letter-spacing:.28em; text-align:right; text-transform:uppercase; }
+        .brand-slogan span { color:var(--gold); }
+        .login-stage { align-items:center; display:flex; flex:1; justify-content:center; padding:26px 16px 54px; position:relative; z-index:1; }
+        .login-card { background: radial-gradient(circle at 50% -8%, rgba(37,215,210,.20), transparent 28%), linear-gradient(135deg, rgba(242,242,242,.24), rgba(7,58,64,.16)), rgba(6,50,59,.58); border:1px solid rgba(214,234,232,.58); border-radius:8px; box-shadow:0 28px 90px rgba(0,0,0,.40), 0 0 54px rgba(37,215,210,.24), inset 0 1px 0 rgba(255,255,255,.22); max-width:520px; padding:42px 44px 34px; position:relative; width:100%; }
+        .card-brand { margin-bottom:30px; text-align:center; }
+        .card-logo { filter:drop-shadow(0 8px 18px rgba(37,215,210,.28)); height:64px; margin-bottom:14px; object-fit:contain; width:64px; }
+        .card-brand h1 { color:#fff; font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:32px; font-weight:850; letter-spacing:.24em; margin-bottom:8px; }
+        .card-brand span { color:var(--gold); font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:13px; letter-spacing:.38em; text-transform:uppercase; }
+        .divider { background:linear-gradient(90deg, transparent, rgba(242,242,242,.36), transparent); height:1px; margin:28px 0 30px; position:relative; }
+        .welcome-text { color:rgba(242,242,242,.75); font-size:17px; line-height:1.6; margin-bottom:28px; text-align:center; }
+        .welcome-text strong { color:#fff; display:block; font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:19px; font-weight:650; }
+        .form-label { color:#fff; font-size:14px; font-weight:700; margin-bottom:8px; }
+        .input-group { background:rgba(242,242,242,.08); border:1px solid rgba(242,242,242,.26); border-radius:8px; overflow:hidden; }
+        .input-group-text { background:transparent; border:0; color:rgba(242,242,242,.82); justify-content:center; min-width:54px; }
+        .form-control { background:transparent; border:0; color:#fff; height:52px; }
+        .form-control::placeholder { color:rgba(242,242,242,.58); }
+        .form-control:focus { background:transparent; box-shadow:none; color:#fff; }
+        .input-group:focus-within { border-color:rgba(37,215,210,.72); box-shadow:0 0 0 3px rgba(37,215,210,.12); }
+        .recovery-action { align-items:center; background:rgba(242,242,242,.08); border:1px solid rgba(242,242,242,.18); border-radius:8px; color:rgba(242,242,242,.86); display:grid; gap:12px; grid-template-columns:40px minmax(0,1fr) 24px; margin:16px 0 24px; padding:12px 14px; text-decoration:none; transition:border-color .18s ease, background .18s ease, transform .18s ease; } .recovery-action:hover { background:rgba(242,242,242,.12); border-color:rgba(37,215,210,.46); color:#fff; text-decoration:none; transform:translateY(-1px); } .recovery-icon { align-items:center; background:rgba(166,144,118,.18); border:1px solid rgba(166,144,118,.40); border-radius:8px; color:var(--gold); display:inline-flex; height:40px; justify-content:center; width:40px; } .recovery-copy strong { color:#fff; display:block; font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:14px; font-weight:850; line-height:1.2; } .recovery-copy span { color:rgba(242,242,242,.62); display:block; font-size:12px; line-height:1.3; margin-top:3px; } .recovery-arrow { color:var(--gold); font-size:18px; text-align:right; } .login-button { align-items:center; background:linear-gradient(90deg, #01191d 0%, #06323b 34%, #0b5358 68%, #121616 100%); border:1px solid rgba(37,215,210,.28); border-radius:8px; color:#fff; display:inline-flex; font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-weight:850; height:54px; justify-content:center; letter-spacing:.16em; margin-top:14px; text-transform:uppercase; width:100%; }
+        .login-footer { align-items:center; border-top:1px solid rgba(242,242,242,.14); color:rgba(242,242,242,.62); display:flex; gap:14px; justify-content:center; margin-top:34px; padding-top:22px; }
+        .bottom-bar { background:rgba(6,50,59,.92); border-top:1px solid rgba(166,144,118,.28); color:rgba(242,242,242,.66); padding:18px 0; position:relative; z-index:1; }
+        .bottom-bar .container { align-items:center; display:flex; justify-content:space-between; }
+    </style>
+</head>
+<body>
+<main class="login-page">
+    <header class="top-brand">
+        <div class="brand-lockup">
+            <span class="brand-symbol"><img class="brand-logo" src="@Url.Content("~/Content/img/monster-logo.png")" alt="Monster"></span>
+            <div><div class="brand-name">MONSTER</div><div class="brand-subtitle">MongoDB GR02</div></div>
+        </div>
+        <div class="brand-slogan">Gestionamos <span>datos</span>. Construimos <span>control</span>.</div>
+    </header>
+    <section class="login-stage">
+        <section class="login-card">
+            <div class="card-brand"><img class="card-logo" src="@Url.Content("~/Content/img/monster-logo.png")" alt="Monster"><h1>MONSTER</h1><span>Acceso MongoDB</span></div>
+            <div class="divider"></div>
+            <div class="welcome-text"><strong>Bienvenido de nuevo.</strong>Inicia sesión para continuar.</div>
+            <form action="@Url.Action("Index", "Login")" method="post" autocomplete="off">
+                <div class="form-group mb-3">
+                    <label for="codigoUsuario" class="form-label">Usuario</label>
+                    <div class="input-group"><span class="input-group-text"><i class="bi bi-person-badge"></i></span><input type="text" class="form-control" id="codigoUsuario" name="codigoUsuario" maxlength="20" value="@codigoUsuario" placeholder="Ejemplo: E01" required autofocus></div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-group"><span class="input-group-text"><i class="bi bi-lock"></i></span><input type="password" class="form-control" id="password" name="password" placeholder="Ingresa tu contraseña" required></div>
+                </div>
+                <a class="recovery-action" href="#" id="recuperarLink"><span class="recovery-icon"><i class="bi bi-key"></i></span><span class="recovery-copy"><strong>¿Olvidaste tu contraseña?</strong><span>Disponible próximamente</span></span><span class="recovery-arrow"><i class="bi bi-arrow-right"></i></span></a><button type="submit" class="btn login-button">Iniciar sesión <i class="bi bi-arrow-right ms-3"></i></button>
+            </form>
+            <div class="divider" style="margin:24px 0 20px;"></div>
+            <form action="@Url.Action("Invitado", "Login")" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn login-button" style="background:linear-gradient(90deg,#1a1a2e 0%,#2d2d44 50%,#1a1a2e 100%);border-color:rgba(166,144,118,.38);color:rgba(242,242,242,.82);font-size:14px;height:46px;letter-spacing:.12em;">
+                    <i class="bi bi-person-walking me-2"></i> Continuar como Invitado
+                </button>
+            </form>
+            <div class="login-footer"><i class="bi bi-shield-check"></i> Seguridad y confianza en cada acceso</div>
+        </section>
+    </section>
+    <footer class="bottom-bar"><div class="container"><span><i class="bi bi-shield-lock me-2"></i> Contraseñas protegidas con SHA-256</span><span>MONGO_DOTNET_GR02 | MONSTER</span></div></footer>
+</main>
+<script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
+<script src="@Url.Content("~/Scripts/sweetalert2.all.min.js")"></script>
+<script>
+(function () {
+    var link = document.getElementById("recuperarLink");
+    if (link) {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            var swalRef = window.Swal || window.Sweetalert2;
+            if (swalRef) {
+                swalRef.fire({ icon: "info", title: "Próximamente", text: "La recuperación de contraseña se habilitará más adelante.", confirmButtonColor: "#073a40" });
+            }
+        });
+    }
+})();
+</script>
+@if (!string.IsNullOrWhiteSpace(error)) {
+<script>
+var swalRef = window.Swal || window.Sweetalert2;
+if (swalRef) {
+    swalRef.fire({ icon: "error", title: "Acceso denegado", text: '@Html.Raw(System.Web.HttpUtility.JavaScriptStringEncode(error))', confirmButtonColor: "#073a40" });
+}
+</script>
+}
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+# Archivos generados por IDEs y compilaciones
+.vs/
+bin/
+obj/
+packages/
+target/
+build/
+
+# Archivos locales de usuario
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Archivos de configuración que contienen credenciales locales
+**/03_Credenciales_MongoDB.md
+LOGIN_CONMVC_DOTNET_MONGO_GR02/01.APLICATIVO/MONGODB_MONSTER_DOTNET_GR02/MONGODB_MONSTER_DOTNET_GR02/Web.config
+LOGIN_CONMVC_JAVA_MONGO_GR02/01.APLICATIVO/MONGODB_MONSTER_JAVA_GR02/src/main/resources/application.properties

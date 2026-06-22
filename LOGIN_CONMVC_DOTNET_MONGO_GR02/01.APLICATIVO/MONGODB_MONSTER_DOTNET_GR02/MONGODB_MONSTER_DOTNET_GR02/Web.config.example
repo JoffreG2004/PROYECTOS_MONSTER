@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copia este archivo como Web.config y configura MongoDB para ejecutar localmente.
+  Para Atlas, reemplaza la cadena por la cadena privada del equipo; no la subas a Git.
+-->
+<configuration>
+  <appSettings>
+    <add key="webpages:Version" value="3.0.0.0" />
+    <add key="webpages:Enabled" value="false" />
+    <add key="ClientValidationEnabled" value="true" />
+    <add key="UnobtrusiveJavaScriptEnabled" value="true" />
+    <add key="MongoConnectionString" value="mongodb://localhost:27017" />
+    <add key="MongoDatabase" value="bd_monster_gr02" />
+  </appSettings>
+  <system.web>
+    <compilation debug="true" targetFramework="4.7.2" />
+    <httpRuntime targetFramework="4.7.2" />
+    <globalization requestEncoding="utf-8" responseEncoding="utf-8" fileEncoding="utf-8" culture="es-ES" uiCulture="es" />
+  </system.web>
+  <system.webServer>
+    <modules runAllManagedModulesForAllRequests="true">
+      <remove name="WebDAVModule" />
+    </modules>
+    <handlers>
+      <remove name="WebDAV" />
+      <remove name="OPTIONSVerbHandler" />
+      <remove name="TraceVerbHandler" />
+    </handlers>
+  </system.webServer>
+</configuration>

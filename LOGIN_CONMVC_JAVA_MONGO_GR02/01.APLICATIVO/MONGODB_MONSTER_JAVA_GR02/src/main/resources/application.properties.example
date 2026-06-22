@@ -1,0 +1,6 @@
+# Copiar como application.properties y usar una conexión local o privada.
+spring.application.name=MONGODB_MONSTER_JAVA_GR02
+spring.data.mongodb.uri=mongodb://localhost:27017/bd_monster_gr02
+spring.data.mongodb.database=bd_monster_gr02
+spring.mvc.view.prefix=/WEB-INF/jsp/
+spring.mvc.view.suffix=.jsp

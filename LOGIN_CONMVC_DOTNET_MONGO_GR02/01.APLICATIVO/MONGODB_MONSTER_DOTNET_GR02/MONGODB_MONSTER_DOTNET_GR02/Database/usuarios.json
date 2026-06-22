@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "admin",
+    "Password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "CodigoEmpleado": null,
+    "CodigoEstado": "A",
+    "DescripcionEstado": "Activo",
+    "NombreEmpleado": "Administrador RRHH",
+    "Foto": null,
+    "FechaCreacion": { "$date": "2026-06-22T00:00:00Z" }
+  },
+  {
+    "_id": "E01",
+    "Password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "CodigoEmpleado": "E01",
+    "CodigoEstado": "A",
+    "DescripcionEstado": "Activo",
+    "NombreEmpleado": "Joffre Gómez",
+    "Foto": null,
+    "FechaCreacion": { "$date": "2026-06-22T00:00:00Z" }
+  },
+  {
+    "_id": "E02",
+    "Password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "CodigoEmpleado": "E02",
+    "CodigoEstado": "A",
+    "DescripcionEstado": "Activo",
+    "NombreEmpleado": "Empleado Dos",
+    "Foto": null,
+    "FechaCreacion": { "$date": "2026-06-22T00:00:00Z" }
+  },
+  {
+    "_id": "E03",
+    "Password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "CodigoEmpleado": "E03",
+    "CodigoEstado": "I",
+    "DescripcionEstado": "Inactivo",
+    "NombreEmpleado": "Empleado Tres",
+    "Foto": null,
+    "FechaCreacion": { "$date": "2026-06-22T00:00:00Z" }
+  }
+]

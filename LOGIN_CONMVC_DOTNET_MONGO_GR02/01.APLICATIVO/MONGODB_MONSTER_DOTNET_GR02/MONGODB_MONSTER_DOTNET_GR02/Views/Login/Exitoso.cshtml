@@ -1,0 +1,51 @@
+@{
+    Layout = null;
+    ViewBag.Title = "Acceso permitido | MongoDB GR02";
+    var codigoUsuario = ViewBag.CodigoUsuario as string ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap-icons/bootstrap-icons.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/sweetalert2/sweetalert2.min.css")">
+    <style>
+        body { align-items:center; background:#073a40; color:#f2f2f2; display:flex; font-family:"Segoe UI", Arial, sans-serif; min-height:100vh; justify-content:center; margin:0; }
+        .loader-card { text-align:center; }
+        .loader-card img { height:72px; margin-bottom:18px; object-fit:contain; width:72px; }
+        .loader-card h1 { font-family:"Bahnschrift", "Segoe UI", Arial, sans-serif; font-size:24px; font-weight:850; letter-spacing:.12em; margin:0 0 8px; text-transform:uppercase; }
+        .loader-card p { color:rgba(242,242,242,.72); margin:0; }
+    </style>
+</head>
+<body>
+    <section class="loader-card">
+        <img src="@Url.Content("~/Content/img/monster-logo.png")" alt="Monster">
+        <h1>Acceso permitido</h1>
+        <p>Preparando el panel para @codigoUsuario...</p>
+    </section>
+    <script src="@Url.Content("~/Scripts/sweetalert2.all.min.js")"></script>
+    <script>
+        var swalRef = window.Swal || window.Sweetalert2;
+        var destino = '@Url.Action("Index", "Home")';
+
+        if (swalRef) {
+            swalRef.fire({
+                icon: "success",
+                title: "Acceso permitido",
+                text: "Bienvenido, @Html.Raw(System.Web.HttpUtility.JavaScriptStringEncode(codigoUsuario)).",
+                confirmButtonText: "Continuar",
+                confirmButtonColor: "#073a40",
+                timer: 1800,
+                timerProgressBar: true
+            }).then(function () {
+                window.location.href = destino;
+            });
+        } else {
+            window.location.href = destino;
+        }
+    </script>
+</body>
+</html>
